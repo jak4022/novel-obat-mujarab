@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mencari Obat Mujarab - Novel Fantasi</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel untuk judul fantasi, Lora untuk teks cerita yang nyaman, dan Plus Jakarta Sans untuk UI -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* Tema Default: Kertas Hangat (Parchment) */
+            --bg-primary: #faf6ee;
+            --bg-secondary: #f2eadc;
+            --bg-card: #fffdf9;
+            --text-primary: #2c241b;
+            --text-secondary: #685a4a;
+            --accent-emerald: #1b6b52;
+            --accent-emerald-hover: #14533f;
+            --accent-gold: #c68b2c;
+            --border-color: #e3d6c1;
+            --shadow-color: rgba(44, 36, 27, 0.08);
+        }
+
+        [data-theme="sepia"] {
+            --bg-primary: #f1e5ce;
+            --bg-secondary: #e6d5b8;
+            --bg-card: #f7eedc;
+            --text-primary: #3b2d1f;
+            --text-secondary: #705840;
+            --accent-emerald: #266b50;
+            --accent-emerald-hover: #1c523d;
+            --accent-gold: #b5781d;
+            --border-color: #d6c19e;
+            --shadow-color: rgba(59, 45, 31, 0.1);
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #11171a;
+            --bg-secondary: #182126;
+            --bg-card: #161e22;
+            --text-primary: #e4e9ec;
+            --text-secondary: #98a6ad;
+            --accent-emerald: #2ea880;
+            --accent-emerald-hover: #38c295;
+            --accent-gold: #e0a948;
+            --border-color: #26333a;
+            --shadow-color: rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            transition: background-color 0.35s ease, color 0.35s ease;
+            overflow-x: hidden;
+            margin: 0;
+        }
+
+        .font-fantasy {
+            font-family: 'Cinzel', serif;
+        }
+
+        .font-novel {
+            font-family: 'Lora', Georgia, serif;
+        }
+
+        /* Latar Belakang Sampul Bernuansa Pulau Grassland & Gua Kristal Biru */
+        .cover-backdrop {
+            background: 
+                radial-gradient(circle at 20% 25%, rgba(27, 107, 82, 0.28) 0%, transparent 50%),
+                radial-gradient(circle at 80% 75%, rgba(36, 123, 160, 0.25) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(198, 139, 44, 0.12) 0%, transparent 65%),
+                linear-gradient(160deg, #0e241d 0%, #132c28 45%, #0e222e 100%);
+        }
+
+        /* Animasi Partikel Cahaya Sihir Halus */
+        @keyframes floatGlow {
+            0%, 100% { transform: translateY(0px) scale(1); opacity: 0.45; }
+            50% { transform: translateY(-18px) scale(1.12); opacity: 0.85; }
+        }
+
+        .magic-orb {
+            animation: floatGlow 6s ease-in-out infinite;
+        }
+        .magic-orb-delay {
+            animation: floatGlow 8s ease-in-out 2.5s infinite;
+        }
+
+        /* Transisi Halus Antara Sampul dan Ruang Baca */
+        .view-section {
+            transition: opacity 0.45s ease, transform 0.45s ease;
+        }
+
+        .view-hidden {
+            display: none;
+            opacity: 0;
+            transform: translateY(12px);
+        }
+
+        .view-visible {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Tipografi Cerita */
+        .story-content p {
+            margin-bottom: 1.45em;
+            line-height: 1.9;
+            text-align: justify;
+            hyphens: auto;
+        }
+
+        /* Drop Cap untuk Huruf Pertama Bab */
+        .story-chapter > p:first-of-type::first-letter {
+            font-family: 'Cinzel', serif;
+            float: left;
+            font-size: 3.3em;
+            line-height: 0.85;
+            padding-top: 4px;
+            padding-right: 10px;
+            padding-left: 2px;
+            color: var(--accent-emerald);
+            font-weight: 700;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-secondary);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-emerald);
+        }
+
+        /* Gaya Kartu Konten */
+        .reader-paper {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 12px 35px -10px var(--shadow-color);
+            transition: background-color 0.35s ease, border-color 0.35s ease;
+        }
+
+        .toolbar-surface {
+            background-color: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+            transition: background-color 0.35s ease, border-color 0.35s ease;
+        }
+    </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-emerald-600/20">
+
+    <!-- ==================== HALAMAN SAMPUL (COVER VIEW) ==================== -->
+    <section id="cover-view" class="view-section view-visible cover-backdrop min-h-screen flex items-center justify-center p-4 sm:p-8 relative overflow-hidden">
+        
+        <!-- Ornamen Cahaya Sihir Latar -->
+        <div class="magic-orb absolute top-16 left-10 w-36 h-36 rounded-full bg-emerald-400/20 blur-2xl pointer-events-none"></div>
+        <div class="magic-orb-delay absolute bottom-20 right-12 w-48 h-48 rounded-full bg-sky-400/20 blur-3xl pointer-events-none"></div>
+        <div class="magic-orb absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-72 h-72 rounded-full bg-amber-400/10 blur-3xl pointer-events-none"></div>
+
+        <!-- Kartu Sampul Novel -->
+        <div class="relative z-10 w-full max-w-2xl rounded-3xl border border-amber-200/20 bg-slate-950/55 backdrop-blur-md p-6 sm:p-12 text-center shadow-2xl">
+            
+            <!-- Lencana Genre -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-950/80 border border-emerald-500/30 text-emerald-300 text-xs sm:text-sm font-medium tracking-wider uppercase mb-6">
+                <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2L14.8 8.8L22 9.5L16.5 14.2L18.2 21.3L12 17.5L5.8 21.3L7.5 14.2L2 9.5L9.2 8.8L12 2Z"/>
+                </svg>
+                <span>Novel Fantasi &bull; Dunia Grassland</span>
+            </div>
+
+            <!-- Ornamen Atas -->
+            <div class="flex items-center justify-center gap-3 mb-4 opacity-80">
+                <span class="h-px w-12 sm:w-20 bg-gradient-to-r from-transparent to-amber-400"></span>
+                <svg class="w-5 h-5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m0-18c-3 4-5 7-5 10a5 5 0 0010 0c0-3-2-6-5-10z"/>
+                </svg>
+                <span class="h-px w-12 sm:w-20 bg-gradient-to-l from-transparent to-amber-400"></span>
+            </div>
+
+            <!-- Judul Novel -->
+            <h1 class="font-fantasy text-3xl sm:text-5xl md:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-b from-amber-100 via-amber-200 to-amber-500 tracking-wide leading-tight mb-5">
+                Mencari Obat Mujarab
+            </h1>
+
+            <!-- Sinopsis Singkat -->
+            <p class="font-novel text-slate-200/90 text-base sm:text-lg leading-relaxed max-w-xl mx-auto mb-8">
+                Di Pulau Grassland yang hijau, Lina berjuang menjual arang demi kesembuhan adiknya tercinta, Miti. Pertemuan tak terduga dengan penyihir tua bernama Xemono membawa mereka menempuh petualangan berbahaya demi meracik ramuan legendaris <span class="text-amber-300 italic">Disease Healer</span>.
+            </p>
+
+            <!-- Info Ringkas Bab -->
+            <div class="grid grid-cols-3 gap-2 sm:gap-4 max-w-md mx-auto mb-9 p-3.5 rounded-2xl bg-white/5 border border-white/10 text-slate-300 text-xs sm:text-sm">
+                <div>
+                    <div class="text-amber-400 font-bold text-base sm:text-lg">2 Bab</div>
+                    <div class="text-slate-400">Lengkap</div>
+                </div>
+                <div class="border-x border-white/10">
+                    <div class="text-emerald-400 font-bold text-base sm:text-lg">4 Bahan</div>
+                    <div class="text-slate-400">Ramuan Sihir</div>
+                </div>
+                <div>
+                    <div class="text-sky-400 font-bold text-base sm:text-lg">~8 Menit</div>
+                    <div class="text-slate-400">Waktu Baca</div>
+                </div>
+            </div>
+
+            <!-- Tombol Utama: Mulai Baca -->
+            <button id="start-reading-btn" type="button"
+                class="group relative inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-semibold text-base sm:text-lg shadow-lg shadow-emerald-950/60 transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer focus:outline-none focus:ring-4 focus:ring-emerald-400/40">
+                <svg class="w-5 h-5 transition-transform duration-300 group-hover:scale-110" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                </svg>
+                <span>Mulai Baca</span>
+            </button>
+
+            <p class="mt-5 text-xs text-slate-400">
+                Tekan tombol di atas untuk membuka halaman cerita
+            </p>
+        </div>
+    </section>
+
+    <!-- ==================== HALAMAN BACA NOVEL (READER VIEW) ==================== -->
+    <div id="reader-view" class="view-section view-hidden min-h-screen flex flex-col">
+        
+        <!-- Bilah Kemajuan Membaca (Reading Progress Bar) -->
+        <div class="fixed top-0 left-0 right-0 h-1.5 z-50 bg-transparent">
+            <div id="reading-progress" class="h-full w-0 bg-gradient-to-r from-emerald-600 via-teal-500 to-amber-500 transition-all duration-150 rounded-r-full"></div>
+        </div>
+
+        <!-- Header & Toolbar Kontrol Membaca -->
+        <header class="sticky top-0 z-40 toolbar-surface backdrop-blur-md">
+            <div class="max-w-4xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
+                
+                <!-- Tombol Kembali ke Sampul & Judul -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button id="back-to-cover-btn" type="button"
+                        class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium border transition-colors cursor-pointer hover:opacity-80"
+                        style="border-color: var(--border-color); background-color: var(--bg-card);"
+                        title="Kembali ke Sampul">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+                        </svg>
+                        <span>Sampul</span>
+                    </button>
+                    <span class="font-fantasy font-bold text-sm sm:text-base truncate max-w-[150px] sm:max-w-xs" style="color: var(--accent-emerald);">
+                        Mencari Obat Mujarab
+                    </span>
+                </div>
+
+                <!-- Kontrol Tampilan: Ukuran Huruf & Tema -->
+                <div class="flex items-center gap-1.5 sm:gap-2">
+                    <!-- Ukuran Huruf -->
+                    <div class="inline-flex items-center rounded-xl border p-0.5" style="border-color: var(--border-color); background-color: var(--bg-card);">
+                        <button id="font-decrease-btn" type="button" aria-label="Perkecil huruf"
+                            class="px-2.5 py-1.5 rounded-lg text-xs font-bold hover:opacity-75 cursor-pointer transition">
+                            A-
+                        </button>
+                        <span id="font-size-label" class="px-1.5 text-xs opacity-70 select-none">18px</span>
+                        <button id="font-increase-btn" type="button" aria-label="Perbesar huruf"
+                            class="px-2.5 py-1.5 rounded-lg text-xs font-bold hover:opacity-75 cursor-pointer transition">
+                            A+
+                        </button>
+                    </div>
+
+                    <!-- Pilihan Tema Baca -->
+                    <div class="inline-flex items-center rounded-xl border p-1 gap-1" style="border-color: var(--border-color); background-color: var(--bg-card);" role="group" aria-label="Pilih Tema Baca">
+                        <button type="button" data-set-theme="light" title="Mode Kertas Hangat"
+                            class="theme-btn w-7 h-7 rounded-lg bg-[#faf6ee] border border-stone-300 flex items-center justify-center text-[10px] font-bold text-stone-800 cursor-pointer transition">
+                            ☀️
+                        </button>
+                        <button type="button" data-set-theme="sepia" title="Mode Sepia"
+                            class="theme-btn w-7 h-7 rounded-lg bg-[#f1e5ce] border border-amber-400/60 flex items-center justify-center text-[10px] font-bold text-amber-950 cursor-pointer transition">
+                            📜
+                        </button>
+                        <button type="button" data-set-theme="dark" title="Mode Malam"
+                            class="theme-btn w-7 h-7 rounded-lg bg-[#11171a] border border-slate-600 flex items-center justify-center text-[10px] font-bold text-slate-100 cursor-pointer transition">
+                            🌙
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigasi Lompat Bab -->
+            <div class="max-w-4xl mx-auto px-3 sm:px-6 pb-2.5 flex items-center gap-2 overflow-x-auto">
+                <span class="text-xs opacity-70 shrink-0">Navigasi:</span>
+                <button type="button" data-filter-chapter="all"
+                    class="chapter-nav-btn px-3 py-1 rounded-lg text-xs font-semibold transition cursor-pointer shrink-0">
+                    Semua Bab
+                </button>
+                <button type="button" data-filter-chapter="bab-1"
+                    class="chapter-nav-btn px-3 py-1 rounded-lg text-xs font-semibold transition cursor-pointer shrink-0">
+                    Bab 1
+                </button>
+                <button type="button" data-filter-chapter="bab-2"
+                    class="chapter-nav-btn px-3 py-1 rounded-lg text-xs font-semibold transition cursor-pointer shrink-0">
+                    Bab 2
+                </button>
+            </div>
+        </header>
+
+        <!-- Kontainer Utama Teks Novel -->
+        <main class="flex-1 w-full max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+            <article class="reader-paper rounded-3xl px-5 py-8 sm:px-12 sm:py-14">
+                
+                <!-- Kepala Judul Dalam Halaman Baca -->
+                <div class="text-center pb-8 mb-10 border-b" style="border-color: var(--border-color);">
+                    <p class="text-xs uppercase tracking-[0.2em] mb-2 font-semibold" style="color: var(--accent-gold);">
+                        Kisah Pulau Grassland
+                    </p>
+                    <h1 class="font-fantasy text-2xl sm:text-4xl font-bold mb-2">
+                        Mencari Obat Mujarab
+                    </h1>
+                    <p class="text-xs sm:text-sm opacity-75">
+                        Petualangan Lina, Miti, dan Kakek Penyihir Xemono
+                    </p>
+                </div>
+
+                <!-- Area Teks Cerita -->
+                <div id="novel-text-container" class="font-novel" style="font-size: 18px;">
+                    
+                    <!-- ==================== BAB 1 ==================== -->
+                    <section id="bab-1" class="story-chapter story-content">
+                        <div class="flex items-center gap-3 mb-6">
+                            <span class="px-3.5 py-1 rounded-xl text-xs font-bold uppercase tracking-wider text-white" style="background-color: var(--accent-emerald);">
+                                Bab 1
+                            </span>
+                            <div class="h-px flex-1" style="background-color: var(--border-color);"></div>
+                        </div>
+
+                        <p>Suatu hari di dunia bernama grassland ada seorang anak bernama Lina seorang gadis ceria serta ber energi lina bekerja sebagai penjual kayu bakar. mata uang di pulau grassland bernama "q".lina usia baru 16 tahun saat anak anak sesuai lina belajar sihir lina sibuk jualan demi mengobati adik nya yang sakit adik lina bernama miti usia 7 tahun (adik perempuan)mereka berdua anak yatim suatu ketika lina kedatangan pembeli .lina berkata "halo pak mau beli kayu bakar"</p>
+
+                        <p>pembeli berkata "berapa harga nya".</p>
+
+                        <p>lina berkata "14 q per 1 kilo".</p>
+
+                        <p>pembeli kemudian membeli kayu bakar itu(arang) di pulau grassland daratan terdiri 40 persen kayu 50 persen rumput 10 persen bunga atau tanaman lainya .</p>
+
+                        <p>setelah lina mendapatkan uang lina kemudian berjalan pulang ke rumahnya di sana miti sedang menunggu sang kakak. lina kemudian memasak telur rebus buat miti . lina Dan miti membagi 2 telur rebus itu .</p>
+
+                        <p>miti menunjukan sihir api ke kakak nya walau sihir api miti masih kecil lina tetap tersenyum lina kemudian rajin menabung demi beli obat mujarab beranama disease healer(penyembuh penyakit) .</p>
+
+                        <p>saat ke esokan harinya lina cek celengannya yang cuma ada 8 q lina kemudian pergi ke tokoh obat membeli obat seadanya untuk mereda sakit miti.</p>
+
+                        <p>saat pulang ke rumah lina di hadang 2 preman lina kemudian ketakukan .lalu seorang kakek kakek ahli sihir datang .kakek kakek itu bernama xemono . xemono dengan mudah mengalahkan 2 preman itu lalu lina berterimakasih saat pulang lina memberi obat itu ke miti .</p>
+
+                        <p>miti kemudian meminum obat itu</p>
+
+                        <p>saat lina mencuci pakaian.xemono datang berkunjung lina langsung kasih 1 gelas air dan 2 pisang ke xemono.</p>
+
+                        <p>xemono datang berkunjung untuk bass basi saja tetapi saat xemono melihat buku panduan sihir punyanya miti xemono berkata "nak itu buku panduan sihir palsu".</p>
+
+                        <p>miti berkata " ta - tapi aku bisa belajar sihir api dari sini".</p>
+
+                        <p>xemono berkata "buku untuk belajar sihir yang asli tidak di jual bebas"</p>
+
+                        <p>lina kemudian bingung.</p>
+
+                        <p>lina berkata :"kenapa palsu? adikku saja bisa sihir karena buku itu".</p>
+
+                        <p>lalu xemono berkata :"hmmm buku itu emang asli namun cuma 1 persen yang asli itupun sihir terlemah "</p>
+
+                        <p>lina kemudian shok karena meresa tertipu oleh penjual buku Cara belajar sihir saat xemono mau pergi pulang xemono memberikan uang 120 q ke lina dan miti supaya bisa makan untuk sementara waktu .</p>
+
+                        <p>sebelum xemono pergi lina mengatakan di mana tempat disease healer xemono berkata :"disease healer itu bukan ramuan yang sudah jadi tetapi kau harus mengumpulkan 4 saja"</p>
+
+                        <p>lina berkata:"apa itu".</p>
+
+                        <p>xemono berkata :"yang pertama tulang dari fire skeleton presentase buat dapat tulang nya adalah 1 persen, ke dua,permata mahkota raja orc , ke tiga air suci ,yang ke empat bunga blue"</p>
+
+                        <p>lina berkata :"cara dapat air suci kan gampang tinggal ke kuil"</p>
+
+                        <p>xemono menghela nafas sambil berkata: "itu bukan air suci asli"</p>
+
+                        <p>. kemudian xemono lanjut berkata :"air suci asli terdapat di bunga blue ,bunga blue terdapat di goa bernama goa kristal biru seluruh isi goa biru semua berada di kedalaman 4 sampai 6 meter karena isinya biru semua jadi sulit untuk mendeteksi.</p>
+
+                        <p>lina berkata :" kalau begitu cara dapat air suci gimana?".</p>
+
+                        <p>xemono berkata: "mengambil sarih air bunga blue"</p>
+
+                        <p>lalu xemono pergi sebelum pergi xemono kasih alamat rumahnya ke lina .</p>
+                    </section>
+
+                    <!-- Pemisah Antar Bab -->
+                    <div id="chapter-divider" class="my-12 flex items-center justify-center gap-4 opacity-60">
+                        <span class="h-px w-16" style="background-color: var(--accent-gold);"></span>
+                        <span class="text-sm" style="color: var(--accent-gold);">✦ ✦ ✦</span>
+                        <span class="h-px w-16" style="background-color: var(--accent-gold);"></span>
+                    </div>
+
+                    <!-- ==================== BAB 2 ==================== -->
+                    <section id="bab-2" class="story-chapter story-content">
+                        <div class="flex items-center gap-3 mb-6">
+                            <span class="px-3.5 py-1 rounded-xl text-xs font-bold uppercase tracking-wider text-white" style="background-color: var(--accent-emerald);">
+                                Bab 2
+                            </span>
+                            <div class="h-px flex-1" style="background-color: var(--border-color);"></div>
+                        </div>
+
+                        <p>Miti berkata: " kakak siapa kakek tadi":</p>
+
+                        <p>lina berkata:"oh kakek tadi ? Hmm kakak sendiri kurang tau".</p>
+
+                        <p>miti berkata:"oh ya sudah ".</p>
+
+                        <p>lina kemudian membelikan 1 bubur kaleng untuk makan malam</p>
+
+                        <p>lina kemudian membagi makanan bubur kaleng tersebut bersama adik nya mereka kemudian memakannya bersama lina kemudian melihat alamat tempat tinggal xemono yang berada di negeri "sand" negeri pasir</p>
+
+                        <p>lina kemudian saat sedang jalan jalan di sekitar goa tempat tinggal nya saat malam hari bertemu dengan sosok tengkorak api. sosok itu adalah fire skeleton lina berbinar karena 1 bahan di temukan saat lina siram kan air ke arah fire skeleton tengkorak api bagian api di kepala emang padam tapi karena yang ke siram cuma kepala nya saja api di bagian tubuh lainnya menyabar di bagian kepala. lalu fire skeleton melemparkan fireball lina kemudian lari</p>
+
+                        <p>lina hanya bisa menangis ketakutan tetapi karena fire skeleton hanya mendanalkan sensor pendeteksi energi sihir tidak sadar kalau ada batu di depannya lalu fire skeleton terjatuh masuk ke sungui lalu api di tubuh nya padam lina kemudian mendekati tulang fire skeleton yang sudah padam tapi masih berwarna merah lalu saat di pegang tidak panas kemudian lina mengambil tulang jari skeleton itu lalu di bawa pulang. miti yang menunggu kakaknya memeluk kakaknya saat lina pulang lina pun elus rambut miti. setelah itu lina pun masak sup jagung untuk makan mereka .</p>
+
+                        <p>lina yang selesai makan lalu pergi ke buat tebang pohon kecil untuk di jadikan arang untuk di jual . lina juga menanam sisa biji jagung yang ia tidak sengaja masak agar bisa di panen . lina harus berjalan selama 5 km hanya untuk ke sungai terdekat kadang kadang ajak miti karena miti selalu takut di rumah sendirian. lina yang selesai membuat arang pergi ke liling untuk menjualkan arangnya</p>
+
+                        <p>lalu ada pembeli yang membeli arang lina miti yang ikut kakaknya dengan polos mau mengambil jamur liar. lina melarang miti karena takutnya beracun miti berkata"kakak aku mau pulang".lina berkata"nanti miti kakak kan baru berapa menit jualan".miti hanya bisa memasang muka cemberut lina miti menunju pemungkiman desa kecil untuk menjual arang lina kemudian mengambil beberapa buah barry di hutan yang menurut lina aman lina lalu bertemu monster slime karena slime ras terlemah dengan 1 injakan slime liar kalah setelah ke desa yang di tuju (nama desa desa besi karena tempat pandai besi terbaik tinggal) lima lalu menjual arang nya ke warga dan pandai besi lalu lina kepikiran untuk jualan yang lain saja lina dan miti setelah selesai jualan di desa besi lina dan miti pulang ke rumah mereka. lina pun memikirkan cara menyimpan tulang fire skeleton secara aman lalu lina menyimpan di bawah tanah.</p>
+
+                        <p>lina ingin sekali ke wilayah sand wilayah tempat tinggal xemono lina pun memutuskan untuk ke wilayah sand sambil membawa buah buahan segar dari hutan untuk di jual. lina memberikan obat pereda penyakit ke pada miti lalu miti di bawa pakai gerobak kecil supaya tidak cape . saat di perjalanan lina miti menemukan berbagai tanaman indah saat sampai di gerbang willayah sand penjaga berkata "siapa kalian".lina berkata " kami adalah penjual buah".penjual berkata "boleh aku cek dagangan buah mu? ".lina berkata "silahkan".penjaga berkata " kenapa ada anak kecil yang tertidur dalam grobak ini? ".lina berkata" Itu adikku hehe "(sambil garuk kepala dk belakang). penjaga berkata "yaudah kau boleh masuk sana". lina kemudian mencari rumah xemono lalu saat sampai xemono berkata " oh kau kan yang namanya lina dan miti".lina berkata "iya".xemono berkata "tujuan mu ke sini apa "(sambil mengelus janggut putih nya). lina berkata " aku mau anda membantu ku menemukan bahan disease healer aku baru menemukan fire skeleton ".xemono berkata" Oh bagus ".lalu xemono dan lina berbincang saat berbincang miti terbangun lalu miti mendekati kakaknya lalu mengajak pulang lina berkata " he pulang? kan baru sampai".miti cemberut. lalu xemono mencubit pelan pipi miti miti pun tertawa.</p>
+
+                        <p>kemudian xemono menyajikan teh dan roti untuk lina dan miti xemono pun berkata "oke kalau kau ingin mendapatkan 3 bahan disease healer pertama kita akan cari yang mudah dulu yaitu permata raja orc".lina merinding ketakutan lalu berkata" Pak xemono anda ya- yakin itu kan raja orc"(suara terbata bata") . xemono berkata "jangan meremehkan ku lina "(sambil berpose pasang kuda kuda 1 tangan lurus ke depan sambil menujukan telapak tangan) .miti pun kagum mata berbinar .lina mandang dengan muka datar . kemudian xemono mulai canggung saat di tatap oleh lina. xemono berkata " ehem ehem lupakan saja yang tadi ayo kalahkan raja orc".lina mengelah nafas . miti nahan tawa lalu setelah itu mereka bertiga menuju tempat raja orc di tengah hutan saat sampai di lokasi mereka langsung di hadang 10 orc biasa xemono mengeluarkan sihir angin lalu 10 orc terlempar jauh</p>
+
+                        <p>lina menembakkan sihir bola api seukuran bola tenis ke orc jendral orc jendral tidak terkena dampak serangan miti. xemono kemudian menembakkan sihir air ke orc jendral sampai terpental jauh lina pun berterima kasih setelah itu xemono mengakhiri dengan cara di gencet pakai dua tanah . setelah itu mereka ber 3 menemui orc king orc king melemparkan senjatanya yaitu tombak kegelapan orc serangan begitu dasyat sampai sampai xemono sedikit terkejut lina kemudian menyuruh adiknya bersembunyi</p>
+
+                        <p>xemono mengakhiri pertarungan dengan sinar sihir yang di tembakan dari telapak tangan dan permata raja orc pun di dapat.</p>
+
+                        <p>kemudian xemono lina miti bergegas ke goa blue saat di perjalanan mereka di hadang berbagai monster</p>
+
+                        <p>lina berkata "kakek xemono ayo cepat"</p>
+
+                        <p>xemono dengan sihir angin nya dengan mudah mengalahkan monster keroco itu setelah bergegas menuju goa keristal biru saat sampai ke sama mereka harus berurusan dengan monster di sana seperti monster bernama 'crystal spider' laba laba yang dapat menembak keristal tajam lalu lina melemparkan bubuk cabai ke crystal spider tapi tidak ada efeknya lalu xemono dengan sihir anginnya mendorong rombongan crystal spider menjauh setelah lama mencari bunga blue akhirnya mereka menemukan 1 bunga blue. xemono berkata "kita sudah dapat 3 bahan fire skeleton mahkota raja orc dan bunga blue nah 1 lagi air suci. Kita harus dapat 1 bunga blue lagi untuk di ekstrak air nya".miti kemudian tidak sengaja menemukan bunga blue di celah goa</p>
+
+                        <p>lalu xemono pun menyaring air dari nya pakai sihir nya lalu xemono pun berkata sambil menatap serius ke arah lina."nah kita dapat 4 sekarang lina mana tulang fire skeleton nya".lina menjawab "ada di rumah".mereka pun naik sihir angin milik xemono miti kagum melihat pemandangan di bawah lalu saat sampai ke rumah lina dan miti lina menggalih tanah tempat ia mengubur fire skeleton lalu xemono pun mencampurkan semua bahan itu ke kendi ajaib lalu dalam 10 detik akhirnya ramuan itu jadi lalu lina senang miti senang xemono senang lalu miti meminum ramuan itu seketika penyakitnya hilang . dan sebelum pamitan xemono berkata "jagalah adikmu lina ".Dengan suara lembut. lina pun berkata " Tentu".suara senang dan menahan tangis. miti berkata "terimakasih kakek baik".xemoni pun sebelum pergi ia kasih buku panduan cara belajar sihir untuk lina dan miti agar mereka bisa melindungi diri</p>
+
+                        <div class="mt-10 pt-6 text-center border-t" style="border-color: var(--border-color);">
+                            <p class="font-fantasy text-xl sm:text-2xl font-bold tracking-widest uppercase text-center" style="color: var(--accent-emerald); text-align: center;">
+                                Tamat
+                            </p>
+                        </div>
+                    </section>
+
+                </div>
+
+                <!-- Navigasi Bawah Kartu Baca -->
+                <div class="mt-10 pt-6 border-t flex flex-wrap items-center justify-between gap-3" style="border-color: var(--border-color);">
+                    <button id="scroll-top-btn" type="button"
+                        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition cursor-pointer hover:opacity-80"
+                        style="border-color: var(--border-color); background-color: var(--bg-secondary);">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>
+                        </svg>
+                        <span>Ke Atas</span>
+                    </button>
+
+                    <button id="bottom-cover-btn" type="button"
+                        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white transition cursor-pointer hover:opacity-90"
+                        style="background-color: var(--accent-emerald);">
+                        <span>Kembali ke Sampul</span>
+                    </button>
+                </div>
+
+            </article>
+        </main>
+
+        <!-- Footer Sederhana -->
+        <footer class="py-6 text-center text-xs opacity-65">
+            &copy; Novel Fantasi &ldquo;Mencari Obat Mujarab&rdquo;
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Referensi Elemen Utama
+            const coverView = document.getElementById('cover-view');
+            const readerView = document.getElementById('reader-view');
+            const startReadingBtn = document.getElementById('start-reading-btn');
+            const backToCoverBtn = document.getElementById('back-to-cover-btn');
+            const bottomCoverBtn = document.getElementById('bottom-cover-btn');
+            const scrollTopBtn = document.getElementById('scroll-top-btn');
+            const readingProgress = document.getElementById('reading-progress');
+
+            // Referensi Kontrol Teks & Tema
+            const novelTextContainer = document.getElementById('novel-text-container');
+            const fontDecreaseBtn = document.getElementById('font-decrease-btn');
+            const fontIncreaseBtn = document.getElementById('font-increase-btn');
+            const fontSizeLabel = document.getElementById('font-size-label');
+            const themeButtons = document.querySelectorAll('.theme-btn');
+            const chapterNavButtons = document.querySelectorAll('.chapter-nav-btn');
+
+            const bab1Section = document.getElementById('bab-1');
+            const bab2Section = document.getElementById('bab-2');
+            const chapterDivider = document.getElementById('chapter-divider');
+
+            let currentFontSize = 18;
+            const minFontSize = 14;
+            const maxFontSize = 26;
+
+            // Fungsi Beralih ke Tampilan Baca Novel saat "Mulai Baca" diklik
+            function openReader() {
+                coverView.classList.remove('view-visible');
+                coverView.classList.add('view-hidden');
+
+                readerView.classList.remove('view-hidden');
+                // Sedikit jeda agar transisi CSS berjalan mulus
+                requestAnimationFrame(() => {
+                    readerView.classList.add('view-visible');
+                });
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                updateProgressBar();
+            }
+
+            // Fungsi Kembali ke Halaman Sampul
+            function backToCover() {
+                readerView.classList.remove('view-visible');
+                readerView.classList.add('view-hidden');
+
+                coverView.classList.remove('view-hidden');
+                requestAnimationFrame(() => {
+                    coverView.classList.add('view-visible');
+                });
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            // Event Listener Tombol Sampul & Navigasi
+            startReadingBtn.addEventListener('click', openReader);
+            backToCoverBtn.addEventListener('click', backToCover);
+            bottomCoverBtn.addEventListener('click', backToCover);
+            scrollTopBtn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // Pengaturan Ukuran Huruf
+            function updateFontSize(newSize) {
+                currentFontSize = Math.min(maxFontSize, Math.max(minFontSize, newSize));
+                novelTextContainer.style.fontSize = `${currentFontSize}px`;
+                fontSizeLabel.textContent = `${currentFontSize}px`;
+            }
+
+            fontDecreaseBtn.addEventListener('click', () => updateFontSize(currentFontSize - 1));
+            fontIncreaseBtn.addEventListener('click', () => updateFontSize(currentFontSize + 1));
+
+            // Pengaturan Tema Baca (Kertas Hangat, Sepia, Malam)
+            function setTheme(themeName) {
+                if (themeName === 'light') {
+                    document.documentElement.removeAttribute('data-theme');
+                } else {
+                    document.documentElement.setAttribute('data-theme', themeName);
+                }
+
+                themeButtons.forEach(btn => {
+                    if (btn.dataset.setTheme === themeName) {
+                        btn.classList.add('ring-2', 'ring-emerald-500', 'scale-105');
+                    } else {
+                        btn.classList.remove('ring-2', 'ring-emerald-500', 'scale-105');
+                    }
+                });
+            }
+
+            themeButtons.forEach(btn => {
+                btn.addEventListener('click', () => setTheme(btn.dataset.setTheme));
+            });
+            setTheme('light');
+
+            // Filter & Navigasi Bab
+            function filterChapter(mode) {
+                chapterNavButtons.forEach(btn => {
+                    if (btn.dataset.filterChapter === mode) {
+                        btn.style.backgroundColor = 'var(--accent-emerald)';
+                        btn.style.color = '#ffffff';
+                    } else {
+                        btn.style.backgroundColor = 'var(--bg-card)';
+                        btn.style.color = 'var(--text-primary)';
+                    }
+                });
+
+                if (mode === 'all') {
+                    bab1Section.style.display = 'block';
+                    bab2Section.style.display = 'block';
+                    chapterDivider.style.display = 'flex';
+                } else if (mode === 'bab-1') {
+                    bab1Section.style.display = 'block';
+                    bab2Section.style.display = 'none';
+                    chapterDivider.style.display = 'none';
+                } else if (mode === 'bab-2') {
+                    bab1Section.style.display = 'none';
+                    bab2Section.style.display = 'block';
+                    chapterDivider.style.display = 'none';
+                }
+
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                setTimeout(updateProgressBar, 100);
+            }
+
+            chapterNavButtons.forEach(btn => {
+                btn.addEventListener('click', () => filterChapter(btn.dataset.filterChapter));
+            });
+            filterChapter('all');
+
+            // Indikator Progres Membaca di Bagian Atas Layar
+            function updateProgressBar() {
+                if (readerView.classList.contains('view-hidden')) {
+                    readingProgress.style.width = '0%';
+                    return;
+                }
+                const scrollTop = window.scrollY;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const progress = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+                readingProgress.style.width = `${progress}%`;
+            }
+
+            window.addEventListener('scroll', updateProgressBar, { passive: true });
+            window.addEventListener('resize', updateProgressBar);
+        });
+    </script>
+</body>
+</html>
